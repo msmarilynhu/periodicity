@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Period 3 Oxides: Balance the Equation</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1f2933;--mute:#6b7280;--acc:#0f766e;--acc2:#115e59;--bad:#b91c1c;--good:#15803d;--line:#e5e1d6;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:20px;margin:0;font-weight:700}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.stats{display:flex;gap:8px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.pill b{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.lvl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.prog{height:6px;background:var(--line);border-radius:6px;margin:8px 0 14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;font-size:22px;margin:10px 0 16px}
+.sp{display:flex;align-items:center;gap:6px;background:#faf9f4;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.sp .f{white-space:nowrap}
+.st{font-size:.6em;color:var(--mute);margin-left:1px}
+.op{color:var(--mute);padding:0 2px}
+.stp{display:flex;flex-direction:column;align-items:center}
+.stp button{width:28px;height:20px;border:1px solid var(--line);background:#fff;border-radius:5px;cursor:pointer;font-size:13px;line-height:1;padding:0}
+.stp button:hover{background:#ecfdf5}
+.stp span{font-weight:700;font-size:18px;min-width:26px;text-align:center;color:var(--acc2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+button.b{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:9px;padding:9px 16px;font-size:15px;cursor:pointer;font-weight:600}
+button.b:hover{background:var(--acc2)}
+button.b.alt{background:#fff;color:var(--acc)}
+button.b.alt:hover{background:#ecfdf5}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#ecfdf5;border:1px solid #86efac}
+.fb.no{background:#fef2f2;border:1px solid #fca5a5}
+.fb.hint{background:#fffbeb;border:1px solid #fcd34d}
+.fb.info{background:#f0f9ff;border:1px solid #7dd3fc}
+table.cnt{border-collapse:collapse;font-size:14px;margin-top:6px}
+table.cnt th,table.cnt td{padding:5px 12px;text-align:center;border-bottom:1px solid var(--line)}
+table.cnt td.ok{color:var(--good);font-weight:700}
+table.cnt td.bad{color:var(--bad);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.prow{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.prow .el{width:26px;font-weight:700}
+.prow .side{display:flex;flex-wrap:wrap;gap:3px;min-width:140px;flex:1;min-height:14px}
+.dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.prow .arr{color:var(--mute)}
+.prow.ok{background:#f0fdf4;border-radius:6px}
+.prow.bad{background:#fef2f2;border-radius:6px}
+.pl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding-left:34px}
+.trk{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:760px){.trk{grid-template-columns:repeat(3,1fr)}}
+.chip{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;background:#f3f1ea;color:#a1a1aa;cursor:default;font-size:14px}
+.chip b{display:block;font-size:16px}
+.chip small{display:block;font-size:11px;margin-top:2px}
+.chip.on{cursor:pointer;color:var(--ink)}
+.chip.basic{background:#dbeafe;border-color:#93c5fd}
+.chip.amph{background:#ede9fe;border-color:#c4b5fd}
+.chip.acid{background:#fee2e2;border-color:#fca5a5}
+.chip.sel{outline:2px solid var(--acc)}
+.det{margin-top:10px;font-size:14px;display:none;background:#faf9f4;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.det.show{display:block}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;font-size:16px;cursor:pointer}
+.opt:hover{background:#ecfdf5;border-color:var(--acc)}
+.opt.right{background:#dcfce7;border-color:#86efac}
+.opt.wrong{background:#fee2e2;border-color:#fca5a5}
+.big{font-size:42px;font-weight:800;color:var(--acc)}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.mod.show{display:flex}
+.mod .in{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+.mod ol{padding-left:20px}
+.mod li{margin:6px 0}
+sup,sub{line-height:0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:var(--acc2);font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+
+.pin{width:120px;font-size:20px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font-family:inherit}
+.pin:focus{outline:none;border-color:var(--acc)}
+.pin.ok{border-color:#86efac;background:#f0fdf4}
+.pin.no{border-color:#fca5a5;background:#fef2f2}
+.pst{font-size:15px;padding:6px 4px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.pst.ok{border-color:#86efac}.pst.no{border-color:#fca5a5}
+.pv{font-size:13px;color:var(--mute);min-height:16px;text-align:center}
+.pcell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ex{background:#faf9f4;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.ex .eqs{font-size:19px;margin-bottom:6px}
+.ex ol{margin:6px 0;padding-left:20px}
+.ex #full{display:none}.ex #full.show{display:block}
+</style></head><body>
+<div class="wrap">
+<header>
+ <h1>Period 3 Oxides: Balance the Equation<small>Periodicity · acid-base character of Na₂O to SO₃</small></h1>
+ <div class="stats"><div class="pill">Score <b id="sc">0</b></div><div class="pill">Streak <b id="stk">0</b> 🔥</div></div>
+</header>
+<div id="main"></div>
+<div class="card"><div class="lvl" style="margin-bottom:8px">Period 3 oxide tracker</div>
+ <div class="trk" id="trk"></div><div class="det" id="det"></div></div>
+</div>
+<div class="mod" id="mod"><div class="in" id="modin"></div></div>
+
+<script>
+/* === DATA === */
+var COL={H:'#f1f5f9',O:'#ef4444',Na:'#a855f7',Mg:'#22c55e',Al:'#94a3b8',Si:'#d6b98c',P:'#f97316',S:'#facc15',Cl:'#84cc16',N:'#3b82f6'};
+var OX={
+ Na2O:{n:'Na₂O',t:'basic',c:'Basic',bond:'Giant ionic lattice (Na⁺, O²⁻)',rx:'Acids; dissolves in water to form NaOH (pH about 14)'},
+ MgO:{n:'MgO',t:'basic',c:'Basic',bond:'Giant ionic lattice (Mg²⁺, O²⁻)',rx:'Acids; only slightly soluble in water (pH about 9)'},
+ Al2O3:{n:'Al₂O₃',t:'amph',c:'Amphoteric',bond:'Ionic with significant covalent character; very high lattice energy',rx:'Both acids and bases; insoluble in water'},
+ SiO2:{n:'SiO₂',t:'acid',c:'Weakly acidic',bond:'Giant covalent network',rx:'Hot concentrated alkali only; insoluble, no reaction with acid or water'},
+ P4O10:{n:'P₄O₁₀',t:'acid',c:'Acidic',bond:'Simple molecular, covalent',rx:'Bases; reacts vigorously with water to give H₃PO₄'},
+ SO3:{n:'SO₃',t:'acid',c:'Acidic',bond:'Simple molecular, covalent',rx:'Bases; reacts vigorously with water to give H₂SO₄'}
+};
+var ORDER=['Na2O','MgO','Al2O3','SiO2','P4O10','SO3'];
+var LV=[
+ {name:'Level 1: Basic oxides (Na, Mg)',trend:'Na₂O and MgO are ionic solids containing O²⁻ ions. The O²⁻ ion is a strong proton acceptor, so these oxides neutralise acids to give a salt and water. Na₂O also reacts with water to give an alkaline solution of NaOH. MgO is much less soluble, because its higher lattice energy (Mg²⁺ is smaller and more highly charged than Na⁺) makes the solid harder to break up.'},
+ {name:'Level 2: Amphoteric oxide (Al)',trend:'Al³⁺ is small and highly charged, so it polarises the O²⁻ ion and gives Al₂O₃ partial covalent character. This sits at the point where the trend changes: Al₂O₃ acts as a base towards acids and as an acid towards alkalis, forming the soluble complex [Al(OH)₄]⁻.'},
+ {name:'Level 3: Acidic oxides (Si, P, S)',trend:'Across the period, the bonding changes from ionic to covalent and the elements become more non-metallic. SiO₂ is a giant covalent network, and it reacts only with hot concentrated alkali. P₄O₁₀ and SO₃ are simple molecules that react with water to give acids, and they are neutralised by bases to form phosphate and sulfate salts.'},
+ {name:'Boss level: Mixed challenge',trend:'You have now seen the full trend. Going across Period 3, oxides change from basic (Na₂O, MgO) to amphoteric (Al₂O₃) to acidic (SiO₂, P₄O₁₀, SO₃). The cause is the change from ionic to covalent bonding as the element becomes less metallic and more electronegative.'}
+];
+var QS=[
+ {l:0,ox:'Na2O',R:[['Na2O','s'],['H2O','l']],P:[['NaOH','aq']],A:[1,1,2],
+  hint:'Count Na first: Na₂O has two Na atoms, but NaOH has only one. Which product coefficient fixes that?',
+  ion:{c:'O<sup>2−</sup> + H<sub>2</sub>O → 2OH<sup>−</sup>',w:['Na<sup>+</sup> + OH<sup>−</sup> → NaOH(s)','O<sup>2−</sup> + 2H<sup>+</sup> → H<sub>2</sub>O'],e:'The oxide ion is a strong base. It takes a proton from water, giving 2OH⁻ and a strongly alkaline solution.'}},
+ {l:0,ox:'MgO',R:[['MgO','s'],['HCl','aq']],P:[['MgCl2','aq'],['H2O','l']],A:[1,2,1,1],
+  hint:'MgCl₂ has two Cl atoms, so HCl needs a coefficient of 2. Then check H and O.',
+  ion:{c:'MgO(s) + 2H<sup>+</sup>(aq) → Mg<sup>2+</sup>(aq) + H<sub>2</sub>O(l)',w:['MgO + 2Cl<sup>−</sup> → MgCl<sub>2</sub> + O<sup>2−</sup>','H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O'],e:'MgO is a solid, so it stays in the equation. Its O²⁻ combines with 2H⁺ to form water. Cl⁻ is a spectator ion.'}},
+ {l:0,ox:'MgO',R:[['MgO','s'],['H2SO4','aq']],P:[['MgSO4','aq'],['H2O','l']],A:[1,1,1,1],
+  hint:'Check whether this one is already balanced. Sulfuric acid is dibasic, but the formula MgSO₄ takes both H⁺ as water.',
+  ion:{c:'MgO(s) + 2H<sup>+</sup>(aq) → Mg<sup>2+</sup>(aq) + H<sub>2</sub>O(l)',w:['MgO + SO<sub>4</sub><sup>2−</sup> → MgSO<sub>4</sub> + O<sup>2−</sup>','Mg<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → MgSO<sub>4</sub>(s)'],e:'The ionic equation is the same as with HCl. The sulfate ion is a spectator ion, and the acid supplies 2H⁺ per H₂SO₄.'}},
+ {l:1,ox:'Al2O3',R:[['Al2O3','s'],['HCl','aq']],P:[['AlCl3','aq'],['H2O','l']],A:[1,6,2,3],
+  hint:'Balance Al first (2 on the left, so 2AlCl₃). That gives 6 Cl. Then balance O with H₂O.',
+  ion:{c:'Al<sub>2</sub>O<sub>3</sub>(s) + 6H<sup>+</sup>(aq) → 2Al<sup>3+</sup>(aq) + 3H<sub>2</sub>O(l)',w:['Al<sub>2</sub>O<sub>3</sub> + 2H<sup>+</sup> → 2Al<sup>+</sup> + H<sub>2</sub>O','Al<sup>3+</sup> + 3Cl<sup>−</sup> → AlCl<sub>3</sub>(s)'],e:'Each O²⁻ needs 2H⁺. With three O atoms you need 6H⁺, and the charges balance (+6 on each side).'}},
+ {l:1,ox:'Al2O3',R:[['Al2O3','s'],['NaOH','aq'],['H2O','l']],P:[['Na[Al(OH)4]','aq']],A:[1,2,3,2],
+  hint:'Treat [Al(OH)₄] as one unit. Two Al atoms means a coefficient of 2 on the product, which fixes Na (so NaOH) and then H₂O.',
+  ion:{c:'Al<sub>2</sub>O<sub>3</sub>(s) + 2OH<sup>−</sup>(aq) + 3H<sub>2</sub>O(l) → 2[Al(OH)<sub>4</sub>]<sup>−</sup>(aq)',w:['Al<sub>2</sub>O<sub>3</sub> + 6OH<sup>−</sup> → 2Al(OH)<sub>3</sub> + 3O<sup>2−</sup>','Al<sup>3+</sup> + 3OH<sup>−</sup> → Al(OH)<sub>3</sub>(s)'],e:'Here the oxide acts as an acid, and OH⁻ acts as a ligand. This is the evidence that Al₂O₃ is amphoteric: it reacts with both acid and alkali.'}},
+ {l:2,ox:'SiO2',R:[['SiO2','s'],['NaOH','aq']],P:[['Na2SiO3','aq'],['H2O','l']],A:[1,2,1,1],
+  hint:'Na₂SiO₃ contains two Na atoms. Which reactant coefficient gives that?',
+  ion:{c:'SiO<sub>2</sub>(s) + 2OH<sup>−</sup>(aq) → SiO<sub>3</sub><sup>2−</sup>(aq) + H<sub>2</sub>O(l)',w:['SiO<sub>2</sub> + 2H<sup>+</sup> → Si<sup>4+</sup> + H<sub>2</sub>O','SiO<sub>2</sub> + OH<sup>−</sup> → SiO<sub>3</sub><sup>−</sup> + H<sub>2</sub>O'],e:'SiO₂ acts as an acid, neutralised by OH⁻ (hot, concentrated). Check the charge: the left is −2 and the right is −2.'}},
+ {l:2,ox:'P4O10',R:[['P4O10','s'],['NaOH','aq']],P:[['Na3PO4','aq'],['H2O','l']],A:[1,12,4,6],
+  hint:'Start with P: four P atoms in P₄O₁₀ gives 4Na₃PO₄. That needs 12 Na, so 12NaOH. Then H₂O.',
+  ion:{c:'P<sub>4</sub>O<sub>10</sub>(s) + 12OH<sup>−</sup>(aq) → 4PO<sub>4</sub><sup>3−</sup>(aq) + 6H<sub>2</sub>O(l)',w:['P<sub>4</sub>O<sub>10</sub> + 4OH<sup>−</sup> → 4PO<sub>4</sub><sup>3−</sup> + 2H<sub>2</sub>O','P<sub>4</sub>O<sub>10</sub> + 12H<sup>+</sup> → 4P<sup>3+</sup> + 6H<sub>2</sub>O'],e:'The acidic oxide is neutralised by 12 OH⁻. The charges balance: −12 on the left and 4 × (−3) = −12 on the right.'}},
+ {l:2,ox:'SO3',R:[['SO3','g'],['NaOH','aq']],P:[['Na2SO4','aq'],['H2O','l']],A:[1,2,1,1],
+  hint:'Na₂SO₄ has two Na atoms. Once Na is balanced, check H and O.',
+  ion:{c:'SO<sub>3</sub>(g) + 2OH<sup>−</sup>(aq) → SO<sub>4</sub><sup>2−</sup>(aq) + H<sub>2</sub>O(l)',w:['SO<sub>3</sub> + OH<sup>−</sup> → SO<sub>4</sub><sup>−</sup> + H<sub>2</sub>O','SO<sub>3</sub> + 2H<sup>+</sup> → S<sup>4+</sup> + H<sub>2</sub>O'],e:'SO₃ is an acidic oxide, and it takes two OH⁻ to form sulfate and water.'}},
+ {l:3,type:'bal',ox:'Na2O',R:[['Na2O','s'],['HCl','aq']],P:[['NaCl','aq'],['H2O','l']],A:[1,2,2,1],hint:'Two Na on the left, so 2NaCl. That needs 2HCl.'},
+ {l:3,type:'bal',ox:'MgO',R:[['MgO','s'],['HNO3','aq']],P:[['Mg(NO3)2','aq'],['H2O','l']],A:[1,2,1,1],hint:'The nitrate group appears twice in Mg(NO₃)₂, so you need 2HNO₃.'},
+ {l:3,type:'sort',ox:'Na2O',a:'acid',e:'Na₂O is a basic oxide. It reacts with acids and not with bases. It also reacts with water to give NaOH.'},
+ {l:3,type:'sort',ox:'MgO',a:'acid',e:'MgO is a basic oxide, so it reacts with acids only.'},
+ {l:3,type:'sort',ox:'Al2O3',a:'both',e:'Al₂O₃ is amphoteric. It reacts with acids (giving Al³⁺) and with alkalis (giving [Al(OH)₄]⁻).'},
+ {l:3,type:'sort',ox:'SiO2',a:'base',e:'SiO₂ is a weakly acidic giant covalent oxide. It reacts with hot concentrated alkali, but not with acids.'},
+ {l:3,type:'sort',ox:'P4O10',a:'base',e:'P₄O₁₀ is an acidic oxide, so it reacts with bases.'},
+ {l:3,type:'sort',ox:'SO3',a:'base',e:'SO₃ is an acidic oxide, so it reacts with bases.'}
+];
+var WORKED=[
+ 'Example: Na₂O(s) + HCl(aq) → NaCl(aq) + H₂O(l)',
+ 'Write the products. A metal oxide with an acid gives a salt and water: NaCl and H₂O.',
+ 'Count atoms. Left: Na 2, O 1, H 1, Cl 1. Right: Na 1, Cl 1, H 2, O 1.',
+ 'Na is unbalanced (2 against 1), so put 2 in front of NaCl. Then Cl is 2 on the right, so put 2 in front of HCl.',
+ 'Check H: 2 and 2. Check O: 1 and 1. All balanced.',
+ 'Final: Na₂O(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l)',
+ 'Tip: never change a subscript. Only change the coefficients. Leave H and O for last.'
+];
+/* === STATE === */
+var S={score:0,streak:0,qi:-1,coef:[],tries:0,hints:0,done:{},lvlStart:0,solved:{},lvlPts:0,locked:false};
+var $=function(id){return document.getElementById(id)};
+function fmt(f){return f.replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>')}
+function sp(x){return '<span class="f">'+fmt(x[0])+'<span class="st">('+x[1]+')</span></span>'}
+function parse(f){
+ var st=[{}],i=0;
+ while(i<f.length){
+  var ch=f[i];
+  if(ch==='('||ch==='['){st.push({});i++}
+  else if(ch===')'||ch===']'){
+   i++;var m=1,d='';while(i<f.length&&/\d/.test(f[i])){d+=f[i];i++}
+   if(d)m=parseInt(d);var top=st.pop(),par=st[st.length-1];
+   for(var k in top)par[k]=(par[k]||0)+top[k]*m;
+  }else if(/[A-Z]/.test(ch)){
+   var e=ch;i++;while(i<f.length&&/[a-z]/.test(f[i])){e+=f[i];i++}
+   var n='';while(i<f.length&&/\d/.test(f[i])){n+=f[i];i++}
+   var c=st[st.length-1];c[e]=(c[e]||0)+(n?parseInt(n):1);
+  }else i++;
+ }
+ return st[0];
+}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function side(list,off){
+ var t={};
+ list.forEach(function(s,i){var p=parse(s[0]),c=S.coef[off+i];for(var k in p)t[k]=(t[k]||0)+p[k]*c});
+ return t;
+}
+function q(){return QS[S.qi]}
+/* === SCREENS === */
+function start(){
+ $('main').innerHTML='<div class="card"><div class="lvl">Welcome</div><h2 style="margin:6px 0">Balance the equations. Discover the trend.</h2>'+
+ '<p>Across Period 3, the oxides change from basic to amphoteric to acidic. For each oxide, write the products, balance the equation and unlock its entry in the tracker below.</p>'+
+ '<ul><li>Step 1: type the formulas of the products.</li><li>Step 2: use the ▲ ▼ buttons to set coefficients. The atom counts update live.</li>'+
+ '<li>Score points for first-try answers. Hints and wrong attempts cost points.</li></ul>'+
+ '<div class="ex"><b>Quick example</b><div class="eqs">MgO(s) + 2HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</div>'+
+ '<div>1. Work out the products, then count each atom on both sides.<br>2. Add coefficients until the counts match. Here Cl needs a 2 in front of HCl.</div>'+
+ '<div class="btns"><button class="b alt" id="xb" onclick="toggleEx()">Show full example</button></div>'+
+ '<div id="full"><ol><li>Write the products. Metal oxide + acid → salt + water, so MgO + HCl gives MgCl<sub>2</sub> + H<sub>2</sub>O.</li>'+
+ '<li>Count atoms on each side.</li>'+
+ '<li>Adjust coefficients one element at a time. Start with Cl, then check Mg, O and H.</li>'+
+ '<li>Check that every count matches.</li></ol>'+
+ '<div class="note"><b>State symbols:</b> (s) solid, (l) liquid, (g) gas, (aq) dissolved in water.</div>'+
+ '<div class="note"><b>Optional next step:</b> the ionic equation, O<sup>2−</sup> + 2H<sup>+</sup> → H<sub>2</sub>O.</div></div></div>'+
+ '<div class="btns"><button class="b" onclick="go(0)">Start Level 1</button></div></div>';
+ renderTrk();
+}
+function toggleEx(){var f=$('full'),s=f.classList.toggle('show');$('xb').textContent=s?'Hide full example':'Show full example'}
+function go(i){S.qi=i;S.coef=[];S.tries=0;S.hints=0;S.locked=false;S.ionDone=false;S.ph=0;S.pt=0;S.pdone=false;
+ var Q=q();if(Q.type==='sort'){return renderSort()}
+ Q.R.concat(Q.P).forEach(function(){S.coef.push(1)});renderProd();}
+function head(){
+ var Q=q(),L=LV[Q.l],ids=[],n=0,t=0;
+ QS.forEach(function(x,i){if(x.l===Q.l){t++;if(i<=S.qi)n++}});
+ return '<div class="lvl">'+L.name+'</div><div class="prog"><i style="width:'+((n-1)/t*100)+'%"></i></div><div class="note">Question '+n+' of '+t+'</div>';
+}
+function renderBal(){
+ var Q=q(),h='<div class="card">'+head();
+ h+='<div class="eq">';
+ var all=Q.R.concat(Q.P),nr=Q.R.length;
+ all.forEach(function(s,i){
+  if(i===nr)h+='<span class="op">→</span>';else if(i>0)h+='<span class="op">+</span>';
+  h+='<div class="sp"><div class="stp"><button onclick="chg('+i+',1)">▲</button><span id="c'+i+'">1</span><button onclick="chg('+i+',-1)">▼</button></div>'+sp(s)+'</div>';
+ });
+ h+='</div><div class="btns"><button class="b" id="chk" onclick="check()">Check</button><button class="b alt" onclick="hint()">Hint (−20)</button><button class="b alt" onclick="worked()">Worked example</button></div>';
+ h+='<div class="fb" id="fb"></div><div id="ion"></div><div class="btns" id="nx"></div></div>';
+ h+='<div class="card"><div class="lvl">Live atom count</div><div class="grid"><div id="tbl"></div><div id="part"></div></div></div>';
+ $('main').innerHTML=h;renderCounts();renderTrk();
+}
+function chg(i,d){if(S.locked)return;S.coef[i]=Math.max(1,Math.min(14,S.coef[i]+d));$('c'+i).textContent=S.coef[i];renderCounts()}
+function renderCounts(){
+ var Q=q(),L=side(Q.R,0),R=side(Q.P,Q.R.length),els=[];
+ [L,R].forEach(function(o){for(var k in o)if(els.indexOf(k)<0)els.push(k)});
+ var t='<table class="cnt"><tr><th>Element</th><th>Left</th><th>Right</th><th></th></tr>',p='<div class="pl"><span>Reactants</span><span>Products</span></div>';
+ els.forEach(function(e){
+  var a=L[e]||0,b=R[e]||0,ok=a===b;
+  t+='<tr><td><b>'+e+'</b></td><td>'+a+'</td><td>'+b+'</td><td class="'+(ok?'ok':'bad')+'">'+(ok?'✓':'✗')+'</td></tr>';
+  var d=function(n){var s='';for(var i=0;i<n;i++)s+='<span class="dot" style="background:'+(COL[e]||'#888')+'"></span>';return s};
+  p+='<div class="prow '+(ok?'ok':'bad')+'"><span class="el">'+e+'</span><span class="side">'+d(a)+'</span><span class="arr">→</span><span class="side">'+d(b)+'</span></div>';
+ });
+ $('tbl').innerHTML=t+'</table>';$('part').innerHTML=p;
+}
+function balanced(){var Q=q(),L=side(Q.R,0),R=side(Q.P,Q.R.length),bad=[];
+ var els=Object.keys(L).concat(Object.keys(R));
+ els.forEach(function(e){if((L[e]||0)!==(R[e]||0)&&bad.indexOf(e)<0)bad.push(e)});return bad}
+function check(){
+ if(S.locked)return;var Q=q(),bad=balanced(),fb=$('fb');
+ var same=S.coef.every(function(c,i){return c===Q.A[i]});
+ if(same){
+  var pts=Math.max(25,100-S.hints*20-S.tries*25);S.streak++;var bonus=Math.min(50,(S.streak-1)*10);
+  pts+=bonus;S.score+=pts;S.lvlPts+=pts;S.locked=true;S.solved[Q.ox]=1;
+  fb.className='fb show ok';fb.innerHTML='<b>Correct! +'+pts+' points</b>'+(bonus?' (includes a streak bonus of '+bonus+')':'')+'<br>'+eqStr();
+  upd();renderTrk(Q.ox);
+  if(Q.ion){$('ion').innerHTML='<div style="margin-top:12px"><span class="tag">Optional · +40</span> <b>Which is the ionic equation for this reaction?</b><div id="opts"></div></div>';ionOpts()}
+  else nextBtn();
+ }else{
+  S.tries++;S.streak=0;upd();var m;
+  if(bad.length){
+   var Lc=side(Q.R,0),Rc=side(Q.P,Q.R.length);
+   m='<b>Not balanced yet.</b> '+bad.map(function(e){return e+': '+(Lc[e]||0)+' on the left, '+(Rc[e]||0)+' on the right'}).join('; ')+'.<br>Fix one element at a time, and change coefficients only, never subscripts.';
+  }else{
+   var g=S.coef.reduce(gcd);
+   m=g>1?'<b>Balanced, but not in the simplest ratio.</b> Divide every coefficient by '+g+'.':'<b>Balanced, but this does not match the expected equation.</b> Check that each coefficient is the smallest whole number.';
+  }
+  fb.className='fb show no';fb.innerHTML=m;
+ }
+}
+function eqStr(){var Q=q(),a=[],b=[];
+ Q.R.forEach(function(s,i){a.push((S.coef[i]>1?S.coef[i]:'')+sp(s))});
+ Q.P.forEach(function(s,i){b.push((S.coef[Q.R.length+i]>1?S.coef[Q.R.length+i]:'')+sp(s))});
+ return a.join(' + ')+' → '+b.join(' + ');}
+function hint(){
+ if(S.locked)return;var Q=q(),fb=$('fb');S.hints++;S.streak=S.streak;
+ if(S.hints===1){fb.className='fb show hint';fb.innerHTML='<b>Hint:</b> '+Q.hint}
+ else{
+  var i=S.coef.findIndex(function(c,k){return c!==Q.A[k]});
+  if(i<0){fb.className='fb show hint';fb.innerHTML='All coefficients are already correct. Press Check.'}
+  else{S.coef[i]=Q.A[i];$('c'+i).textContent=Q.A[i];renderCounts();fb.className='fb show hint';fb.innerHTML='<b>Hint:</b> I have set one coefficient for you. Work out why it has that value.'}
+ }
+}
+function ionOpts(){
+ var I=q().ion,o=[{h:I.c,r:1}].concat(I.w.map(function(w){return{h:w,r:0}}));
+ o.sort(function(){return Math.random()-.5});
+ $('opts').innerHTML=o.map(function(x,i){return '<button class="opt" data-r="'+x.r+'" onclick="pickIon(this)">'+x.h+'</button>'}).join('')+
+  '<div class="btns"><button class="b alt" onclick="skipIon()">Skip</button></div>';
+}
+function pickIon(b){
+ if(S.ionDone)return;var I=q().ion,ok=b.dataset.r==='1';
+ if(ok){S.ionDone=true;var p=S.ionTry?15:40;S.score+=p;S.lvlPts+=p;upd();b.className='opt right';
+  [].forEach.call(document.querySelectorAll('.opt'),function(x){x.disabled=true});
+  $('ion').innerHTML+='<div class="fb show ok"><b>Yes! +'+p+' points.</b> '+I.e+'</div>';S.ionTry=0;nextBtn(true)}
+ else{b.className='opt wrong';S.ionTry=1;b.disabled=true}
+}
+function skipIon(){S.ionDone=true;S.ionTry=0;var o=document.querySelector('.opt[data-r="1"]');if(o)o.className='opt right';
+ $('ion').innerHTML+='<div class="fb show info">'+q().ion.e+'</div>';nextBtn(true)}
+function nextBtn(){
+ var last=S.qi===QS.length-1||QS[S.qi+1].l!==q().l;
+ var el=$('nx');if(!el)return;
+ el.innerHTML='<button class="b" onclick="'+(last?'lvlDone()':'go('+(S.qi+1)+')')+'">'+(last?'Finish level':'Next question')+'</button>';
+}
+function renderSort(){
+ var Q=q(),o=OX[Q.ox];
+ $('main').innerHTML='<div class="card">'+head()+'<h3 style="margin:4px 0 12px">Which reagent does <span style="font-size:1.3em">'+o.n+'</span> react with?</h3>'+
+ '<div id="so"><button class="opt" onclick="sortPick(\'acid\',this)">Acids only</button><button class="opt" onclick="sortPick(\'base\',this)">Bases (alkalis) only</button><button class="opt" onclick="sortPick(\'both\',this)">Both acids and bases</button></div>'+
+ '<div class="fb" id="fb"></div><div class="btns" id="nx"></div></div>';renderTrk();
+}
+function sortPick(a,b){
+ if(S.locked)return;var Q=q(),fb=$('fb');
+ if(a===Q.a){
+  var pts=Math.max(25,50-S.tries*15);S.streak++;pts+=Math.min(30,(S.streak-1)*5);S.score+=pts;S.lvlPts+=pts;S.locked=true;S.solved[Q.ox]=1;
+  b.className='opt right';fb.className='fb show ok';fb.innerHTML='<b>Correct! +'+pts+' points.</b> '+Q.e;upd();renderTrk(Q.ox);nextBtn();
+ }else{S.tries++;S.streak=0;b.className='opt wrong';b.disabled=true;fb.className='fb show no';fb.innerHTML='<b>Not quite.</b> Think about whether the oxide is ionic or covalent, and whether it behaves as a base, an acid, or both. Try again.';upd()}
+}
+function lvlDone(){
+ var Q=q(),L=LV[Q.l],last=Q.l===LV.length-1;
+ var h='<div class="card"><div class="lvl">'+L.name+' complete</div><h2 style="margin:6px 0">Points this level: '+S.lvlPts+'</h2>'+
+ '<div class="fb show info"><b>Why this pattern?</b><br>'+L.trend+'</div><div class="btns" style="margin-top:12px">';
+ if(last)h+='<button class="b" onclick="finish()">See final result</button>';
+ else{var nx=QS.findIndex(function(x){return x.l===Q.l+1});h+='<button class="b" onclick="S.lvlPts=0;go('+nx+')">Start '+LV[Q.l+1].name.split(':')[0]+'</button>'}
+ $('main').innerHTML=h+'</div></div>';
+}
+function finish(){
+ var max=8*100+2*100+6*50,pct=Math.round(S.score/ (max*0.9) *100);
+ var r=S.score>=1500?'Periodicity expert':S.score>=1000?'Strong understanding':'Keep practising';
+ $('main').innerHTML='<div class="card" style="text-align:center"><div class="lvl">Complete</div><div class="big">'+S.score+'</div><h2 style="margin:4px 0">'+r+'</h2>'+
+ '<p>You unlocked all six Period 3 oxides. Open each one in the tracker below to review the trend: basic (Na₂O, MgO), amphoteric (Al₂O₃), acidic (SiO₂, P₄O₁₀, SO₃).</p>'+
+ '<button class="b" onclick="location.reload()">Play again</button></div>';
+}
+function upd(){$('sc').textContent=S.score;$('stk').textContent=S.streak}
+
+/* === PRODUCT INPUT === */
+var PH=["A basic oxide that dissolves in water forms a hydroxide. Which sodium compound is that?", "Metal oxide + acid → salt + water. The salt is magnesium chloride (Mg²⁺ and Cl⁻).", "Metal oxide + acid → salt + water. The salt is magnesium sulfate. Sulfate is SO₄²⁻.", "Metal oxide + acid → salt + water. Al³⁺ and Cl⁻: how many Cl⁻ for each Al³⁺?", "Al₂O₃ acts as an acid here and forms one salt containing Na⁺ and the complex ion [Al(OH)₄]⁻. There is only one product.", "Acidic oxide + alkali → salt + water. The salt is sodium silicate, which contains SiO₃²⁻.", "Acidic oxide + alkali → salt + water. The salt is sodium phosphate. Phosphate is PO₄³⁻, so balance the charges with Na⁺.", "Acidic oxide + alkali → salt + water. The salt is sodium sulfate. Sulfate is SO₄²⁻.", "Metal oxide + acid → salt + water. The salt is sodium chloride.", "Metal oxide + acid → salt + water. The salt is magnesium nitrate. Nitrate is NO₃⁻."];
+var ALT={'Na[Al(OH)4]':['NaAl(OH)4']};
+function nf(s){
+ var m={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+ s=String(s).replace(/[₀-₉]/g,function(c){return m[c]}).replace(/\s+/g,'').replace(/\((aq|s|l|g)\)$/i,'');
+ return s.replace(/\[/g,'(').replace(/\]/g,')');
+}
+function accepted(f){var a=[f].concat(ALT[f]||[]);return a.map(nf)}
+function renderProd(){
+ var Q=q(),h='<div class="card">'+head()+'<h3 style="margin:4px 0 4px">Step 1: Write the products</h3>'+
+ '<div class="note">Type each product formula using numbers for subscripts (for example H2O), then choose its state symbol. Use the oxide type to decide what forms.</div><div class="eq">';
+ Q.R.forEach(function(s,i){if(i>0)h+='<span class="op">+</span>';h+='<div class="sp">'+sp(s)+'</div>'});
+ h+='<span class="op">→</span>';
+ Q.P.forEach(function(s,i){if(i>0)h+='<span class="op">+</span>';
+  h+='<div class="sp"><div class="pcell"><div style="display:flex;gap:4px"><input class="pin" id="pf'+i+'" autocomplete="off" spellcheck="false" placeholder="formula" oninput="pv('+i+')" onkeydown="if(event.key===\'Enter\')checkProd()">'+
+  '<select class="pst" id="ps'+i+'"><option value="">state</option><option>aq</option><option>l</option><option>s</option><option>g</option></select></div><div class="pv" id="pv'+i+'"></div></div></div>'});
+ h+='</div><div class="btns"><button class="b" id="pchk" onclick="checkProd()">Check products</button><button class="b alt" onclick="prodHint()">Hint (−10)</button><button class="b alt" onclick="worked()">Worked example</button></div>'+
+ '<div class="fb" id="fb"></div><div class="btns" id="nx"></div></div>';
+ $('main').innerHTML=h;renderTrk();
+}
+function pv(i){$('pv'+i).innerHTML=fmt(nf($('pf'+i).value))}
+function checkProd(){
+ if(S.pdone)return;var Q=q(),n=Q.P.length,used={},res=[],fb=$('fb');
+ for(var j=0;j<n;j++){
+  var v=nf($('pf'+j).value),st=$('ps'+j).value,idx=-1;
+  if(v){for(var i=0;i<n;i++){if(!used[i]&&accepted(Q.P[i][0]).indexOf(v)>=0){idx=i;break}}}
+  if(idx>=0)used[idx]=1;
+  res.push({v:v,st:st,idx:idx});
+ }
+ var allOk=true,msgs=[];
+ res.forEach(function(r,j){
+  var fOk=r.idx>=0,sOk=fOk&&r.st===Q.P[r.idx][1];
+  $('pf'+j).className='pin '+(fOk?'ok':'no');$('ps'+j).className='pst '+(sOk?'ok':'no');
+  if(!(fOk&&sOk)){allOk=false;
+   if(!r.v)msgs.push('Product '+(j+1)+': enter a formula.');
+   else if(fOk)msgs.push('Product '+(j+1)+': the formula is correct. Check the state symbol: is it dissolved, a liquid, a solid or a gas?');
+   else{
+    var p=parse(r.v),pe=Object.keys(p).sort().join(),same=false;
+    for(var i=0;i<n;i++){if(!used[i]&&Object.keys(parse(Q.P[i][0])).sort().join()===pe)same=true}
+    msgs.push('Product '+(j+1)+': '+(same?'you have the right elements, but check the subscripts. Balance the charges of the ions.':'check which elements this product should contain. Use the reactants and the type of reaction.'));
+   }}
+ });
+ if(allOk){
+  S.pdone=true;var pts=Math.max(10,30-S.ph*10-S.pt*10);S.score+=pts;S.lvlPts+=pts;upd();
+  for(var j=0;j<n;j++){$('pf'+j).disabled=true;$('ps'+j).disabled=true}
+  fb.className='fb show ok';fb.innerHTML='<b>Products correct! +'+pts+' points</b>';
+  $('pchk').disabled=true;
+  $('nx').innerHTML='<button class="b" onclick="renderBal()">Continue to balancing</button>';
+ }else{
+  S.pt++;fb.className='fb show no';fb.innerHTML='<b>Not quite.</b><br>'+msgs.join('<br>');
+ }
+}
+function prodHint(){
+ if(S.pdone)return;var Q=q(),fb=$('fb');S.ph++;
+ if(S.ph===1){fb.className='fb show hint';fb.innerHTML='<b>Hint:</b> '+PH[S.qi]}
+ else{
+  var n=Q.P.length,done={};
+  for(var j=0;j<n;j++){var v=nf($('pf'+j).value);for(var i=0;i<n;i++){if(accepted(Q.P[i][0]).indexOf(v)>=0)done[i]=1}}
+  for(var i=0;i<n;i++){if(!done[i]){
+    for(var j=0;j<n;j++){var v=nf($('pf'+j).value);if(!v||accepted(Q.P[j===i?i:i][0]).indexOf(v)<0){}}
+    var slot=-1;for(var j=0;j<n;j++){var vj=nf($('pf'+j).value);var ok=false;for(var k=0;k<n;k++)if(accepted(Q.P[k][0]).indexOf(vj)>=0)ok=true;if(!ok){slot=j;break}}
+    if(slot<0)slot=i;
+    $('pf'+slot).value=Q.P[i][0];$('ps'+slot).value=Q.P[i][1];pv(slot);
+    fb.className='fb show hint';fb.innerHTML='<b>Hint:</b> I have filled in one product for you. Work out why it forms.';return}}
+  fb.className='fb show hint';fb.innerHTML='All product formulas are already correct. Press Check products.';
+ }
+}
+/* === TRACKER === */
+function renderTrk(flash){
+ $('trk').innerHTML=ORDER.map(function(k){var o=OX[k],on=S.solved[k];
+  return '<div class="chip '+(on?'on '+o.t:'')+'" onclick="'+(on?"showDet('"+k+"',this)":'')+'"><b>'+(on?o.n:'?')+'</b><small>'+(on?o.c:'locked')+'</small></div>'}).join('');
+ if(flash)showDet(flash);
+}
+function showDet(k){
+ var o=OX[k],d=$('det');d.className='det show';
+ d.innerHTML='<b>'+o.n+' · '+o.c+'</b><br><b>Bonding and structure:</b> '+o.bond+'<br><b>Reacts with:</b> '+o.rx;
+}
+/* === WORKED EXAMPLE === */
+function worked(){
+ $('modin').innerHTML='<h3 style="margin-top:0">'+WORKED[0]+'</h3><ol>'+WORKED.slice(1,5).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p><b>'+WORKED[5]+'</b></p><p class="note">'+WORKED[6]+'</p><button class="b" onclick="$(\'mod\').className=\'mod\'">Got it</button>';
+ $('mod').className='mod show';
+}
+$('mod').addEventListener('click',function(e){if(e.target===this)this.className='mod'});
+start();
+</script></body></html>
