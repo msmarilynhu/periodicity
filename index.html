@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; color: #222; margin: 0; padding: 2rem 1rem; }
+    .container { max-width: 720px; margin: 0 auto; }
+    #description { color: #555; margin-bottom: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin-bottom: 0.75rem; }
+    a.card { display: block; background: #fff; border: 1px solid #d9dee3; border-radius: 8px;
+             padding: 1rem 1.25rem; text-decoration: none; color: inherit; }
+    a.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .title { font-weight: bold; color: #0b5cad; }
+    .desc { font-size: 0.9rem; color: #555; margin-top: 0.25rem; }
+    #error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="page-title">Main Page</h1>
+    <p id="description"></p>
+    <p id="error"></p>
+    <ul id="link-list"></ul>
+  </div>
+  <script>
+    fetch('links.json')
+      .then(r => { if (!r.ok) throw new Error('Could not load links.json'); return r.json(); })
+      .then(data => {
+        if (data.title) {
+          document.getElementById('page-title').textContent = data.title;
+          document.title = data.title;
+        }
+        if (data.description) document.getElementById('description').textContent = data.description;
+        const list = document.getElementById('link-list');
+        (data.links || []).forEach(item => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.className = 'card';
+          a.href = item.url;
+          if (item.newTab) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          const t = document.createElement('div');
+          t.className = 'title';
+          t.textContent = item.name;
+          a.appendChild(t);
+          if (item.description) {
+            const d = document.createElement('div');
+            d.className = 'desc';
+            d.textContent = item.description;
+            a.appendChild(d);
+          }
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+      })
+      .catch(e => { document.getElementById('error').textContent = e.message; });
+  </script>
+</body>
+</html>
