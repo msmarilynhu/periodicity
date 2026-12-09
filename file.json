@@ -2,7 +2,7 @@
   "title": "My Project Pages",
   "description": "Select a page below.",
   "links": [
-    { "name": "Page One", "url": "page1.html", "description": "Short note about page one", "newTab": false },
+    { "name": "Periodicity", "url": "periodicity.html", "description": "An exploratory attempt", "newTab": true },
     { "name": "Page Two", "url": "page2.html", "description": "Short note about page two", "newTab": false },
     { "name": "External Site", "url": "https://example.org", "description": "Opens in a new tab", "newTab": true }
   ]
